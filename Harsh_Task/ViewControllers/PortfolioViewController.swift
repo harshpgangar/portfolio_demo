@@ -67,7 +67,7 @@ class PortfolioViewController: UIViewController {
         portfolioTableView.translatesAutoresizingMaskIntoConstraints = false
         portfolioTableView.dataSource = self
         portfolioTableView.delegate = self
-        portfolioTableView.register(UITableViewCell.self, forCellReuseIdentifier: "PortfolioCell")
+        portfolioTableView.register(PortfolioTableViewCell.self, forCellReuseIdentifier: PortfolioTableViewCell.identifier)
         view.addSubview(portfolioTableView)
         NSLayoutConstraint.activate([
             portfolioTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -81,11 +81,19 @@ class PortfolioViewController: UIViewController {
 // MARK: - UITableViewDataSource, UITableViewDelegate
 extension PortfolioViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return viewmodel?.shareSymbols.count ?? 0
+        return viewmodel?.portfolio?.data.userHolding.count ?? 0
     }
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "PortfolioCell", for: indexPath)
-        cell.textLabel?.text = viewmodel.shareSymbols[indexPath.row]
+        guard let cell = tableView.dequeueReusableCell(withIdentifier: PortfolioTableViewCell.identifier, for: indexPath) as? PortfolioTableViewCell else {
+            return UITableViewCell()
+        }
+        if let data = viewmodel.portfolio?.data.userHolding[indexPath.row] {
+            print("Configuring cell for symbol: \(data.symbol)")
+            cell.configure(with: data)
+
+        } else {
+            print("No data available for row \(indexPath.row)")
+        }
         return cell
     }
 }

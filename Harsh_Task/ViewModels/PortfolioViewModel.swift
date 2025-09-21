@@ -51,9 +51,6 @@ class PortfolioViewModel: NSObject {
     }
     
     // Returns the list of share symbols in the portfolio
-    var shareSymbols: [String] {
-        return portfolio?.data.userHolding.map { $0.symbol } ?? []
-    }
     
     func getTodayPnL() -> Double {
         return self.portfolio?.data.todaysPNL ?? 00
