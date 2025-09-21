@@ -10,17 +10,17 @@ import UIKit
 class PortfolioViewController: UIViewController {
     
     private var viewmodel : PortfolioViewModel!
-    private let footerView = FooterView()
     private var pnlView : PnLView!
-
+    
+    // TableView for portfolio
+    private let portfolioTableView = UITableView()
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
         initializeViewModel()
-//        setupFooterView()
         setupPnLView()
-
+        setupPortfolioTableView()
         // Do any additional setup after loading the view.
     }
     
@@ -37,9 +37,9 @@ class PortfolioViewController: UIViewController {
         self.viewmodel.onPortfolioUpdate = { [weak self] in
             DispatchQueue.main.async {
                 self?.setupPnLView()
+                self?.portfolioTableView.reloadData()
             }
         }
-
     }
     
     private func setupPnLView() {
@@ -62,29 +62,32 @@ class PortfolioViewController: UIViewController {
         ])
         pnlView.configure(with: sampleRows)
     }
-    
-    private func setupFooterView() {
-        view.addSubview(footerView)
+        // MARK: - TableView Setup
+    private func setupPortfolioTableView() {
+        portfolioTableView.translatesAutoresizingMaskIntoConstraints = false
+        portfolioTableView.dataSource = self
+        portfolioTableView.delegate = self
+        portfolioTableView.register(UITableViewCell.self, forCellReuseIdentifier: "PortfolioCell")
+        view.addSubview(portfolioTableView)
         NSLayoutConstraint.activate([
-            // Footer view constraints
-            footerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            footerView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            footerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            footerView.heightAnchor.constraint(equalToConstant: 10),
+            portfolioTableView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            portfolioTableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            portfolioTableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            portfolioTableView.bottomAnchor.constraint(equalTo: pnlView?.topAnchor ?? view.bottomAnchor)
         ])
     }
+}
 
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+// MARK: - UITableViewDataSource, UITableViewDelegate
+extension PortfolioViewController: UITableViewDataSource, UITableViewDelegate {
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return viewmodel?.shareSymbols.count ?? 0
     }
-    */
-
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: "PortfolioCell", for: indexPath)
+        cell.textLabel?.text = viewmodel.shareSymbols[indexPath.row]
+        return cell
+    }
 }
 
 
