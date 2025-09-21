@@ -3,8 +3,8 @@ import UIKit
 class PortfolioTableViewCell: UITableViewCell {
     static let identifier = "PortfolioTableViewCell"
     
-    private let keyValueView: KeyValueLabelView = {
-        let view = KeyValueLabelView()
+    private let keyValueView: UserHoldingView = {
+        let view = UserHoldingView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -12,10 +12,12 @@ class PortfolioTableViewCell: UITableViewCell {
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         contentView.addSubview(keyValueView)
+        contentView.backgroundColor = .green
         NSLayoutConstraint.activate([
             keyValueView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            keyValueView.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
-            keyValueView.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -16)
+            keyValueView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
+            keyValueView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
+            keyValueView.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -(16))
         ])
     }
     
@@ -24,6 +26,6 @@ class PortfolioTableViewCell: UITableViewCell {
     }
     
     func configure(with data: UserHolding) {
-        keyValueView.configure(key: "Net Qty:", value: "\(data.quantity)")
+        keyValueView.configure(data: data)
     }
 }

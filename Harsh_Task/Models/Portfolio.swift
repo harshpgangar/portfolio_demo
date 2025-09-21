@@ -41,6 +41,10 @@ class UserHolding: Codable {
     let symbol: String
     let quantity: Int
     let ltp, avgPrice, close: Double
+    
+    var pnlValue : Double {
+       return (ltp - avgPrice) * Double(quantity)
+    }
 
     init(symbol: String, quantity: Int, ltp: Double, avgPrice: Double, close: Double) {
         self.symbol = symbol
