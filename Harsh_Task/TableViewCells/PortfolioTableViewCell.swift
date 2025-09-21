@@ -3,7 +3,7 @@ import UIKit
 class PortfolioTableViewCell: UITableViewCell {
     static let identifier = "PortfolioTableViewCell"
     
-    private let keyValueView: UserHoldingView = {
+    private let holdingvView: UserHoldingView = {
         let view = UserHoldingView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
@@ -11,13 +11,12 @@ class PortfolioTableViewCell: UITableViewCell {
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
-        contentView.addSubview(keyValueView)
-        contentView.backgroundColor = .green
+        contentView.addSubview(holdingvView)
         NSLayoutConstraint.activate([
-            keyValueView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            keyValueView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
-            keyValueView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
-            keyValueView.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -(16))
+            holdingvView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            holdingvView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            holdingvView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
+            holdingvView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8)
         ])
     }
     
@@ -26,6 +25,6 @@ class PortfolioTableViewCell: UITableViewCell {
     }
     
     func configure(with data: UserHolding) {
-        keyValueView.configure(data: data)
+        holdingvView.configure(data: data)
     }
 }

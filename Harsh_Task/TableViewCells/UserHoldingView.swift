@@ -32,7 +32,6 @@ class UserHoldingView: UIView {
         stack.alignment = .fill
         stack.distribution = .fill
         stack.translatesAutoresizingMaskIntoConstraints = false
-        stack.backgroundColor = .blue
         return stack
     }()
     
@@ -74,8 +73,11 @@ class UserHoldingView: UIView {
             stackView.topAnchor.constraint(equalTo: topAnchor),
             stackView.bottomAnchor.constraint(equalTo: bottomAnchor),
             stackView.leadingAnchor.constraint(equalTo: leadingAnchor),
-            stackView.trailingAnchor.constraint(equalTo: trailingAnchor)
+            stackView.trailingAnchor.constraint(equalTo: trailingAnchor),
         ])
+        // Ensure the view does not compress horizontally and expands to fill parent
+        self.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        self.setContentCompressionResistancePriority(.required, for: .horizontal)
     }
     
     private func setupTopStackView() {
@@ -92,7 +94,7 @@ class UserHoldingView: UIView {
         titleLabel.text = data.symbol
         quantityKeyValueView.configure(key: "Net Qty:", value: "\(data.quantity)")
         ltpKeyValueView.configure(key: "LTP:", value: String(format: "%.2f", data.ltp))
-        pnlKeyValueView.configure(key: "P&L:", value: String(format: "%.2f", data.pnlValue))
+        pnlKeyValueView.configure(key: "P&L:", value: data.pnlValue.formatToINRLakhs())
     }
                                   
 
