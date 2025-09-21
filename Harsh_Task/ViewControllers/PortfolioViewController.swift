@@ -88,7 +88,6 @@ extension PortfolioViewController: UITableViewDataSource, UITableViewDelegate {
             return UITableViewCell()
         }
         if let data = viewmodel.portfolio?.data.userHolding[indexPath.row] {
-            print("Configuring cell for symbol: \(data.symbol)")
             cell.configure(with: data)
 
         } else {

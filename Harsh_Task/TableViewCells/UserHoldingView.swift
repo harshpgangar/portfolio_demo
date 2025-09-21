@@ -19,8 +19,8 @@ class UserHoldingView: UIView {
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
-    private let pnlKeyValueView: KeyValueLabelView = {
-        let view = KeyValueLabelView()
+    private let pnlKeyValueView: PnLIndicatorView = {
+        let view = PnLIndicatorView()
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
     }()
@@ -93,8 +93,8 @@ class UserHoldingView: UIView {
     func configure(data: UserHolding) {
         titleLabel.text = data.symbol
         quantityKeyValueView.configure(key: "Net Qty:", value: "\(data.quantity)")
-        ltpKeyValueView.configure(key: "LTP:", value: String(format: "%.2f", data.ltp))
-        pnlKeyValueView.configure(key: "P&L:", value: data.pnlValue.formatToINRLakhs())
+        ltpKeyValueView.configure(key: "LTP:", value: data.ltp.formatToINRLakhs())
+        pnlKeyValueView.configure(key: "P&L:", value: data.pnlValue)
     }
                                   
 

@@ -24,5 +24,3 @@ extension Double {
         }
     }
 }
-
-// Usage: 100000.0.formatToINRLakhs() // ₹ 1,00,000; (-100000.0).formatToINRLakhs() // -₹ 1,00,000
