@@ -9,13 +9,15 @@ import UIKit
 
 struct KeyValueData {
     let key: String
-    let value: String
+    let value: Double
     let isAlwaysVisible: Bool // True for rows that should always be visible (like the main row)
+    let isPnL: Bool // True if value should be styled as PnL
     
-    init(key: String, value: String, isAlwaysVisible: Bool = false) {
+    init(key: String, value: Double, isAlwaysVisible: Bool = false, isPnL: Bool = false) {
         self.key = key
         self.value = value
         self.isAlwaysVisible = isAlwaysVisible
+        self.isPnL = isPnL
     }
 }
 
@@ -75,17 +77,13 @@ final class PnLView: UIView {
     /// Provide data rows; view creates internal KeyValueRowView objects
     func configure(with rows: [KeyValueData]) {
         // preserve tuple labels when mapping
-        rowViews = rows.map { (data: $0, view: KeyValueRowView(key: $0.key, value: $0.value)) }
+        rowViews = rows.map { (data: $0,
+                               view: KeyValueRowView(key: $0.key,
+                                                     value: $0.value,
+                                                     isPnL: $0.isPnL))}
         isExpanded = false
         arrowButton.transform = .identity
         updateView(animated: false)
-    }
-    
-    /// update a value by key
-    func updateValue(forKey key: String, newValue: String) {
-        if let i = rowViews.firstIndex(where: { $0.data.key == key }) {
-            rowViews[i].view.update(value: newValue)
-        }
     }
     
     // MARK: - Expand/collapse
